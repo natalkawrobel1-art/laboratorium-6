@@ -1,20 +1,116 @@
 // ConsoleApplication7.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
-#include <iostream>
+#include <iostream> 
+#include <string>
+#include <sstream>
+using namespace std; 
 
-int main()
-{
-    std::cout << "Hello World!\n";
+int main() {
+	//zadanie 1 
+	int a = 7; 
+	int b = 2; 
+	cout << static_cast<double>(a) / b << endl; 
+	cout << static_cast<double> (a / b) << endl; 
+	//zadanie 2 
+	double zmienna2 = 3.99; 
+	int zmienna2_int1 = zmienna2; 
+	int zmienna2_int2 = static_cast<int>(zmienna2); 
+	double zmienna2_0 = -3.99; 
+	int zmienna2_0_int1 = zmienna2_0; 
+	int zmienna2_0_int2 = static_cast<int>(zmienna2_0); 
+	// czêœæ u³amkowa zostanie obciêta
+	//zadanie 3 
+	char zmienna3 = 'A'; 
+	int zmieniona3 = zmienna3; 
+	int zmienna3_2 = 66; 
+	char zmieniona2 = zmienna3_2; 
+	//zadanie 4 
+	int suma = 97; 
+	int liczba = 20; 
+	int srednia1 = suma / liczba; 
+	float srednia2 = static_cast<float>(suma) / liczba; 
+	//zadanie 5 
+	int wykonane; 
+	int wszystkie; 
+	float wynik; 
+	float procent; 
+	cout << "Podaj liczbe wykonanych elementow" << endl; 
+	cin >> wykonane; 
+	cout << "Podaj calkowita liczbe elemntow do wykonania" << endl; 
+	cin >> wszystkie; 
+	if (wszystkie == 0) {
+		cout << "Wprowadzono niepoprawna wartosc elementow do wykonania" << endl; 
+		return 0; 
+	}
+	else {
+		float wynik = static_cast<float>(wykonane) / wszystkie;
+		float procent = wynik * 100;
+	}
+	cout << "Praca zostala wykonana w " << procent << " %" << endl; 
+	//zadanie 6 
+	cout << "Wprowadz dowolny tekst" << endl; 
+	string tekst; 
+	getline(cin, tekst); 
+	cout << "Tekst sklada sie z " << tekst.length() << " znakow" << endl; 
+	//zadanie 7 
+	cout << "Wprowadz tekst" << endl; 
+	string tekst2; 
+	int indeks; 
+	int dlugosc; 
+	getline(cin, tekst2); 
+	cout << "Wprowadz indeks znaku poczatkowego" << endl;
+	cin >> indeks; 
+	cout << "Wprowadz dlugosc wycinanego fragmentu" << endl; 
+	cin >> dlugosc; 
+	string jakiescos = tekst2.substr(indeks, dlugosc); 
+	cout << jakiescos; 
+	//zadanie 8
+	string data = "2026-11-10"; 
+	int rok_indeks = data.find("2026", 0); 
+	int miesiac_indeks = data.find("11", 0); 
+	int dzien_indeks = data.find("10", 0); 
+	cout << "Rok : " << data.substr(rok_indeks, 4); 
+	cout << "Miesiac : " << data.substr(miesiac_indeks, 2); 
+	cout << "Dzien : " << data.substr(dzien_indeks, 2); 
+	//zadanie 9 
+	string tekst3; 
+	string wyraz; 
+	cout << "Wprowadz tekst" << endl; 
+	getline(cin, tekst3); 
+	cout << "Wprowadz szukany wyraz" << endl; 
+	cin >> wyraz; 
+	int spr = tekst3.find(wyraz, 0); 
+	if (spr == -1) {
+		cout << "Nie znaleziono szukanego wyrazu w tekscie" << endl; 
+	}
+	else {
+		cout << "Pozycja pierwszego znaku to: " << tekst3.find(wyraz, 0) << endl; 
+	}
+	//zadanie 10
+	string mail; 
+	cout << "Wprowadz adres e-mail" << endl; 
+	cin >> mail; 
+	int malpa = mail.find("@", 0); 
+	string pierwsza_czesc = mail.substr(0, malpa - 1); 
+	string druga_czesc = mail.substr(malpa + 1); 
+	cout << "Nazwa uzytkownika: " << pierwsza_czesc << endl; 
+	cout << "Domena: " << druga_czesc << endl; 
+	//zadanie 11
+	string imie; 
+	string nazwisko; 
+	cout << "Podaj imie" << endl; 
+	cin >> imie; 
+	cout << "Podaj nazwisko" << endl; 
+	cin >> nazwisko; 
+	string calosc = imie + " " + nazwisko; 
+	cout << calosc << endl; 
+	cout << "Dlugosc otrzymanego ciagu znakow: " << calosc.length() << endl; 
+	//zadanie 12 
+	string liczba12; 
+	cout << "Podaj liczbe" << endl; 
+	cin >> liczba12; 
+	int liczbaint = stoi(liczba12); 
+	cout << liczbaint << "\t" << liczbaint * 2 << "\t" << liczbaint + 10 << endl; 
+	return 0; 
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
