@@ -177,7 +177,8 @@ int main() {
 	} 
 	catch (const invalid_argument) {
 		cout << "Podany wiek nie jest liczba" << endl; 
-	}//zadanie 18
+	}
+	//zadanie 18
 	string tekst18 = "10 20 30";
 	stringstream ss(tekst18); 
 	int aa, bb, cc; 
